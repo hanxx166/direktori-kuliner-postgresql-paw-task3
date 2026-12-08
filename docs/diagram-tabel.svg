@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="70" y="75" font-size="30" font-weight="bold" fill="#172b4d">Diagram Tabel Direktori Kuliner Sekitar Kampus</text>
+<line x1="500" y1="407" x2="700" y2="407" stroke="#0f766e" stroke-width="4"/>
+<text x="523" y="392" font-size="18" font-weight="bold" fill="#0f766e">1</text>
+<text x="669" y="392" font-size="18" font-weight="bold" fill="#0f766e">N</text>
+<text x="565" y="385" font-size="15" font-weight="normal" fill="#475569">memiliki</text>
+<rect x="70" y="350" width="430" height="178" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M84,350 h402 a14,14 0 0 1 14,14 v48 h-430 v-48 a14,14 0 0 1 14,-14 z" fill="#155e75"/>
+<text x="92" y="390" font-size="23" font-weight="bold" fill="#ffffff">kategori</text>
+<line x1="71" y1="412" x2="499" y2="412" stroke="#e2e8f0" stroke-width="1"/>
+<text x="92" y="448" font-size="16" font-weight="normal" fill="#172b4d">id : BIGINT (PK, identity)</text>
+<line x1="71" y1="470" x2="499" y2="470" stroke="#e2e8f0" stroke-width="1"/>
+<text x="92" y="506" font-size="16" font-weight="normal" fill="#172b4d">nama : VARCHAR(50) (wajib, unik)</text>
+<rect x="700" y="233" width="430" height="410" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M714,233 h402 a14,14 0 0 1 14,14 v48 h-430 v-48 a14,14 0 0 1 14,-14 z" fill="#155e75"/>
+<text x="722" y="273" font-size="23" font-weight="bold" fill="#ffffff">tempat_makan</text>
+<line x1="701" y1="295" x2="1129" y2="295" stroke="#e2e8f0" stroke-width="1"/>
+<text x="722" y="331" font-size="16" font-weight="normal" fill="#172b4d">id : BIGINT (PK, identity)</text>
+<line x1="701" y1="353" x2="1129" y2="353" stroke="#e2e8f0" stroke-width="1"/>
+<text x="722" y="389" font-size="16" font-weight="normal" fill="#172b4d">nama : VARCHAR(120) (wajib)</text>
+<line x1="701" y1="411" x2="1129" y2="411" stroke="#e2e8f0" stroke-width="1"/>
+<text x="722" y="447" font-size="16" font-weight="normal" fill="#172b4d">kategori_id : BIGINT (FK, wajib)</text>
+<line x1="701" y1="469" x2="1129" y2="469" stroke="#e2e8f0" stroke-width="1"/>
+<text x="722" y="505" font-size="16" font-weight="normal" fill="#172b4d">alamat : VARCHAR(255) (wajib)</text>
+<line x1="701" y1="527" x2="1129" y2="527" stroke="#e2e8f0" stroke-width="1"/>
+<text x="722" y="563" font-size="16" font-weight="normal" fill="#172b4d">harga_rata_rata : INTEGER (&gt;= 0)</text>
+<line x1="701" y1="585" x2="1129" y2="585" stroke="#e2e8f0" stroke-width="1"/>
+<text x="722" y="621" font-size="16" font-weight="normal" fill="#172b4d">jam_buka : VARCHAR(100) (wajib)</text>
+<text x="70" y="665" font-size="17" font-weight="bold" fill="#172b4d">Relasi: tempat_makan.kategori_id mengacu ke kategori.id</text>
+<text x="70" y="698" font-size="16" font-weight="normal" fill="#475569">Constraint lain: nama kategori unik; kolom teks wajib tidak boleh kosong.</text>
+</svg>
