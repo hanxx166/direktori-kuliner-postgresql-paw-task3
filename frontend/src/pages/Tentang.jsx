@@ -1,6 +1,7 @@
 import mahasiswa from "../../mahasiswa.json";
 
-const REPO = "https://github.com/hanxx166/uts-paw";
+const REPO =
+  "https://github.com/hanxx166/direktori-kuliner-postgresql-paw-task3";
 
 export default function Tentang() {
   const { nama, nim, kelas, tema } = mahasiswa;

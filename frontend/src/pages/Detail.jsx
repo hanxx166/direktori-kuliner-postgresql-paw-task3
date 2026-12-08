@@ -1,8 +1,10 @@
 import { useParams, useNavigate, Link } from "react-router-dom";
 import useKoleksi from "../hooks/useKoleksi.js";
+import { useState } from "react";
 
 export default function Detail() {
   const { id } = useParams();
+  const [galatAksi, setGalatAksi] = useState("");
   const navigate = useNavigate();
   const { items, loading, error, hapus } = useKoleksi();
 
@@ -16,6 +18,7 @@ export default function Detail() {
     return (
       <section>
         <h1>Kuliner tidak ditemukan</h1>
+        {galatAksi && <p role="alert">Gagal menghapus: {galatAksi}</p>}
         <p>Maaf, data kuliner yang kamu cari tidak ada dalam direktori kami.</p>
         <Link to="/koleksi" style={{ textDecoration: "underline" }}>
           Kembali ke daftar koleksi
@@ -24,14 +27,18 @@ export default function Detail() {
     );
   }
 
-  const konfirmasiHapus = () => {
+  const konfirmasiHapus = async () => {
     if (
       window.confirm(
         `Apakah kamu yakin ingin menghapus kuliner "${item.judul}" dari direktori?`,
       )
     ) {
-      hapus(item.id);
-      navigate("/koleksi");
+      try {
+        await hapus(item.id);
+        navigate("/koleksi");
+      } catch (err) {
+        setGalatAksi(err.message);
+      }
     }
   };
 

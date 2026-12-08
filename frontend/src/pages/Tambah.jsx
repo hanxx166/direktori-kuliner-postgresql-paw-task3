@@ -5,44 +5,70 @@ import "./Tambah.css";
 
 const AWAL = {
   judul: "",
-  kategori: "Makanan Berat",
+  kategoriId: "",
   alamat: "",
   hargaRataRata: "",
   jamBuka: "",
 };
 
 export default function Tambah() {
-  const { tambah } = useKoleksi();
+  const { tambah, kategoriList, loading, error } = useKoleksi();
   const navigate = useNavigate();
   const [form, setForm] = useState(AWAL);
   const [galat, setGalat] = useState("");
+  const [menyimpan, setMenyimpan] = useState(false);
 
-  const ubah = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const ubah = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
 
-  const simpan = (e) => {
+  const simpan = async (e) => {
     e.preventDefault();
+
     if (form.judul.trim().length < 3) {
       setGalat("Judul wajib diisi, minimal 3 karakter.");
       return;
     }
 
+    if (!form.kategoriId) {
+      setGalat("Pilih kategori.");
+      return;
+    }
+
+    if (form.hargaRataRata === "" || Number(form.hargaRataRata) < 0) {
+      setGalat("Harga rata-rata harus 0 atau lebih.");
+      return;
+    }
+
     setGalat("");
+    setMenyimpan(true);
 
-    const dataBaru = {
-      ...form,
-      judul: form.judul.trim(),
-      hargaRataRata: Number(form.hargaRataRata) || 0,
-    };
+    try {
+      await tambah({
+        ...form,
+        judul: form.judul.trim(),
+        kategoriId: Number(form.kategoriId),
+        alamat: form.alamat.trim(),
+        hargaRataRata: Number(form.hargaRataRata),
+        jamBuka: form.jamBuka.trim(),
+      });
 
-    tambah(dataBaru);
-    navigate("/koleksi");
+      navigate("/koleksi");
+    } catch (err) {
+      setGalat(err.message);
+    } finally {
+      setMenyimpan(false);
+    }
   };
+
+  if (loading) return <p>Memuat data kategori...</p>;
+  if (error) return <p role="alert">Gagal memuat data: {error}</p>;
 
   return (
     <form className="formulir" onSubmit={simpan} noValidate>
       <h1>Tambah Kuliner Baru</h1>
 
-      <label htmlFor="judul">Judul</label>
+      <label htmlFor="judul">Nama tempat makan</label>
       <input
         id="judul"
         name="judul"
@@ -50,19 +76,20 @@ export default function Tambah() {
         onChange={ubah}
         placeholder="Contoh: Mie Ayam Bu Nur"
       />
-      {galat && <p role="alert">{galat}</p>}
 
-      <label htmlFor="kategori">Kategori</label>
+      <label htmlFor="kategoriId">Kategori</label>
       <select
-        id="kategori"
-        name="kategori"
-        value={form.kategori}
+        id="kategoriId"
+        name="kategoriId"
+        value={form.kategoriId}
         onChange={ubah}
       >
-        <option value="Makanan Berat">Makanan Berat</option>
-        <option value="Minuman">Minuman</option>
-        <option value="Camilan">Camilan</option>
-        <option value="Angkringan">Angkringan</option>
+        <option value="">Pilih kategori</option>
+        {kategoriList.map((kategori) => (
+          <option key={kategori.id} value={kategori.id}>
+            {kategori.nama}
+          </option>
+        ))}
       </select>
 
       <label htmlFor="alamat">Alamat</label>
@@ -94,7 +121,11 @@ export default function Tambah() {
         placeholder="Contoh: 09.00-22.00"
       />
 
-      <button type="submit">Simpan</button>
+      {galat && <p role="alert">{galat}</p>}
+
+      <button type="submit" disabled={menyimpan}>
+        {menyimpan ? "Menyimpan..." : "Simpan"}
+      </button>
     </form>
   );
 }
