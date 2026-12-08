@@ -1,0 +1,17 @@
+﻿# Dependencies, local secrets, generated files
+.env
+**/.env
+!.env.example
+**/.venv/
+**/venv/
+**/__pycache__/
+*.py[cod]
+
+# Frontend generated files
+**/node_modules/
+**/dist/
+**/.vite/
+
+# Python tooling output
+**/.pytest_cache/
+**/.mypy_cache/
