@@ -1,0 +1,29 @@
+.halaman-rekomendasi { max-width: 900px; margin: 0 auto; }
+.rekomendasi-kepala { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.5rem; }
+.rekomendasi-kepala h1 { margin-bottom: 0.5rem; }
+.rekomendasi-kepala p { color: #59636e; }
+.rekomendasi-cap, .label-ai { display: inline-flex; width: fit-content; padding: 0.3rem 0.55rem; border-radius: 6px; color: #174ea6; background: #e7efff; font-size: 0.73rem; font-weight: 800; white-space: nowrap; }
+.rekomendasi-form { padding: 1.25rem; border: 1px solid #d0d7de; border-radius: 12px; background: #fff; }
+.rekomendasi-form > label, .rekomendasi-item > label { display: block; margin-bottom: 0.5rem; font-weight: 700; }
+.rekomendasi-form textarea, .rekomendasi-item textarea { width: 100%; box-sizing: border-box; padding: 0.7rem; border: 1px solid #afb8c1; border-radius: 8px; color: #1f2328; background: #fff; font: inherit; resize: vertical; }
+.rekomendasi-form-bawah { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 0.45rem; color: #59636e; font-size: 0.82rem; }
+.rekomendasi-form .contoh-permintaan { min-height: 34px; padding: 0.3rem 0.6rem; border: 1px solid #afb8c1; color: #174ea6; background: #fff; font-size: 0.8rem; }
+.rekomendasi-aksi { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem; }
+.rekomendasi-aksi .tombol-batal { color: #1f2328; background: #eaeef2; }
+.rekomendasi-status { margin: 1rem 0; color: #174ea6; font-weight: 700; }
+.rekomendasi-galat { margin: 1rem 0; padding: 0.8rem 1rem; border: 1px solid #e5b9be; border-radius: 8px; color: #7e2631; background: #fff4f4; }
+.rekomendasi-hasil { margin-top: 2rem; }
+.rekomendasi-hasil-kepala { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.rekomendasi-hasil-kepala h2 { margin-bottom: 0.3rem; }
+.rekomendasi-disclaimer { margin: 0; color: #59636e; }
+.rekomendasi-item { margin: 0.85rem 0; padding: 1.1rem; border: 1px solid #d0d7de; border-radius: 12px; background: #fff; }
+.rekomendasi-item-kepala { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.rekomendasi-item-kepala h3 { margin: 0.45rem 0 0; }
+.kategori-tag { display: inline-block; padding: 0.2rem 0.5rem; border-radius: 5px; color: #174ea6; background: #e7efff; font-size: 0.78rem; font-weight: 700; }
+.rekomendasi-harga { color: #174ea6; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rekomendasi-rincian { display: grid; grid-template-columns: 85px minmax(0, 1fr); gap: 0.35rem 0.75rem; margin: 1rem 0; font-size: 0.9rem; }
+.rekomendasi-rincian dt { color: #59636e; font-weight: 700; }
+.rekomendasi-rincian dd { margin: 0; }
+.rekomendasi-item > label { margin-top: 1rem; }
+.rekomendasi-item > label span { color: #59636e; font-size: 0.85rem; font-weight: 400; }
+@media (max-width: 600px) { .rekomendasi-kepala { align-items: flex-start; flex-direction: column; } .rekomendasi-form, .rekomendasi-item { padding: 1rem; } .rekomendasi-item-kepala { flex-direction: column; } }

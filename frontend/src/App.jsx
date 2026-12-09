@@ -9,6 +9,7 @@ import Tambah from "./pages/Tambah";
 import Statistik from "./pages/Statistik";
 import Tentang from "./pages/Tentang";
 import TidakDitemukan from "./pages/TidakDitemukan";
+import Rekomendasi from "./pages/Rekomendasi";
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<Beranda />} />
           <Route path="/koleksi" element={<Koleksi />} />
+          <Route path="/rekomendasi" element={<Rekomendasi />} />
           <Route path="/koleksi/:id" element={<Detail />} />
           <Route path="/tambah" element={<Tambah />} />
           <Route path="/statistik" element={<Statistik />} />

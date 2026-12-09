@@ -1,6 +1,7 @@
 ﻿# Dependencies, local secrets, generated files
 .env
 **/.env
+**/.env.local
 !.env.example
 **/.venv/
 **/venv/

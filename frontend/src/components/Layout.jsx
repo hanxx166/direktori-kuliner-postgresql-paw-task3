@@ -4,6 +4,7 @@ import "./Layout.css";
 const MENU = [
   { ke: "/", label: "Beranda" },
   { ke: "/koleksi", label: "Koleksi" },
+  { ke: "/rekomendasi", label: "Rekomendasi" },
   { ke: "/tambah", label: "Tambah" },
   { ke: "/statistik", label: "Statistik" },
   { ke: "/tentang", label: "Tentang" },

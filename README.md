@@ -1,6 +1,6 @@
 ﻿# Direktori Kuliner Sekitar Kampus
 
-Aplikasi ini dibuat untuk Tugas 3 Pengembangan Aplikasi Web. Website menyediakan informasi tempat makan di sekitar kampus berdasarkan kategori.
+Aplikasi ini dibuat untuk Tugas 3 dan Tugas 4 Pengembangan Aplikasi Web. Website menyediakan informasi tempat makan di sekitar kampus dan rekomendasi kuliner berbantuan AI.
 
 ## Identitas
 
@@ -15,6 +15,7 @@ Aplikasi ini dibuat untuk Tugas 3 Pengembangan Aplikasi Web. Website menyediakan
 - Menambah dan menghapus data melalui website.
 - Menyimpan data pada PostgreSQL di Supabase melalui API.
 - Menyediakan API untuk membaca, menambah, mengubah, dan menghapus data.
+- Merekomendasikan tempat makan dari katalog berdasarkan permintaan berbahasa sehari-hari.
 
 ## Teknologi
 
@@ -25,16 +26,18 @@ Aplikasi ini dibuat untuk Tugas 3 Pengembangan Aplikasi Web. Website menyediakan
 
 ## Struktur Proyek
 
-- `frontend/` — aplikasi React.
-- `backend/app/` — API FastAPI, model, dan schema.
-- `backend/alembic/` — konfigurasi dan berkas migrasi database.
-- `docs/` — rancangan tabel, diagram, bukti, dan PDF tugas.
+- `frontend/` - aplikasi React.
+- `backend/app/` - API FastAPI, model, dan schema.
+- `backend/alembic/` - konfigurasi dan berkas migrasi database.
+- `docs/` - rancangan tabel, diagram, bukti, dan PDF tugas.
 
 ## Menjalankan Proyek
 
 ### Backend
 
 Buat `.env` dari `.env.example` di folder utama repo, lalu isi `DATABASE_URL` dengan connection string PostgreSQL Supabase. Jangan membagikan atau meng-commit file `.env`.
+
+Untuk fitur rekomendasi AI, isi `LLM_API_KEY` di file `.env` backend. `LLM_BASE_URL` dan `LLM_MODEL` dapat disesuaikan dengan layanan AI yang digunakan. Kunci API hanya dibaca oleh backend.
 
 Di terminal PowerShell dari folder utama repo:
 
@@ -60,6 +63,12 @@ npm run dev
 ```
 
 Pastikan `VITE_API_BASE_URL` di `frontend/.env` mengarah ke backend, biasanya `http://127.0.0.1:8000`.
+
+Buka halaman **Rekomendasi** untuk mencoba fitur AI. Hasil hanya merujuk pada tempat yang ada di katalog; alasan rekomendasi dapat diedit sebelum digunakan.
+
+## Berkas Tugas 4
+
+PDF final dan tangkapan layar fitur rekomendasi tersedia di `docs/`.
 
 ## Repository
 
